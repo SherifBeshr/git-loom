@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Git Loom: understand what changed, inside VS Code</title>
+    <meta
+      name="description"
+      content="Git Loom is a VS Code extension with a commit graph, blame, a conflict solver, submodule diffs and a compare tool. The basics are free. Pro is $24 a year."
+    />
+    <meta property="og:title" content="Git Loom for VS Code" />
+    <meta property="og:description" content="See your Git history, who wrote each line, and exactly what changed." />
+    <meta property="og:image" content="https://sherifbeshr.github.io/git-loom/clips/submodule.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="player.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="name" href="#top"><img src="icon.png" width="36" height="36" alt="" />Git Loom</a>
+      <nav aria-label="Main">
+        <a href="#watch">Watch</a>
+        <a href="#free">Free</a>
+        <a href="#pro">Pro</a>
+        <a href="#prices">Prices</a>
+        <a href="#install">Install</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <h1>See what really happened in your code</h1>
+        <p class="lead">
+          Git Loom puts your commit graph, blame, file history and a full compare tool inside VS Code. The basics are free, with no account and no tracking.
+        </p>
+        <div class="actions">
+          <a class="button" href="https://marketplace.visualstudio.com/items?itemName=sherif-beshr.git-loom">Get Git Loom</a>
+          <a href="https://marketplace.visualstudio.com/items?itemName=sherif-beshr.git-loom"><img src="https://vsmarketplacebadges.dev/version/sherif-beshr.git-loom.svg" height="20" alt="Latest version on Visual Studio Marketplace" referrerpolicy="no-referrer" /></a>
+          <a href="#prices">See Pro prices</a>
+        </div>
+        <figure id="watch" class="watch">
+          <video id="clip" src="clips/submodule.mp4" poster="clips/submodule.webp" width="1600" height="1000" muted playsinline controls preload="metadata" aria-label="What did this submodule bump bring in?"></video>
+          <div class="clips" role="group" aria-label="Choose a clip">
+            <a href="clips/submodule.mp4" aria-current="true"><b>What did this submodule bring in?</b><span>Commits and code, at any depth</span></a>
+            <a href="clips/merge.mp4"><b>Will these two branches merge?</b><span>Solve the conflicts first. Pro</span></a>
+            <a href="clips/lost.mp4"><b>Did that merge lose something?</b><span>Checked when you point at it. Pro</span></a>
+            <a href="clips/find.mp4"><b>What did Tom do last month?</b><span>Ask in plain words</span></a>
+            <a href="clips/compare.mp4"><b>What changed in this Excel file?</b><span>Firmware and folders, too. Partly Pro</span></a>
+            <a href="clips/looks.mp4"><b>Can it look like metal?</b><span>Or glass, ceramic, or flat</span></a>
+          </div>
+          <figcaption>The real extension, on a sample project. Each clip is under ten seconds and has no sound.</figcaption>
+        </figure>
+      </section>
+
+      <section id="free">
+        <h2>Free: every line explains itself</h2>
+        <p>Rest on a line to read who changed it, why, and what it said before. File blame, older and newer versions, and the whole history of a file are one step away.</p>
+        <figure>
+          <img src="img/hover.webp" width="1400" height="580" alt="A card over a line of code with its commit message, author and exact change" />
+        </figure>
+        <ul class="facts">
+          <li>
+            <h3>The whole graph</h3>
+            <p>Search it, filter it, and jump to HEAD, parents and merges. Commit, stage, branch, merge and stash from the same place.</p>
+          </li>
+          <li>
+            <h3>Submodules without going in</h3>
+            <p>See every commit a submodule gained and its code changes, also in submodules inside it. Fold what you do not need.</p>
+          </li>
+          <li>
+            <h3>Conflicts, side by side</h3>
+            <p>Every conflict on one page, with suggestions that keep both sides. Press one key for each answer.</p>
+          </li>
+          <li>
+            <h3>Commit from the side</h3>
+            <p>A commit box, your changes, and what makes sense next: pull, push, publish or clean up.</p>
+          </li>
+          <li>
+            <h3>Yours to look at</h3>
+            <p>Glass, metal, ceramic or flat, nine colour sets, and a refresh button for slow computers.</p>
+          </li>
+          <li>
+            <h3>Undo</h3>
+            <p>Take back the last commit, reset, merge, rebase, discard or deleted branch.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Free: compare text, data, images and bytes</h2>
+        <p>Two files, two branches, or two things you just pasted. You get a plain summary first: which functions changed, what moved, and what is only whitespace.</p>
+        <figure>
+          <img src="img/compare-text.webp" width="1500" height="630" loading="lazy" alt="Two versions of a C file side by side, with a summary of the changed functions" />
+        </figure>
+      </section>
+
+      <div class="branch" id="pro">
+        <svg class="curve out" viewBox="0 0 28 88" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 48 28 40 28 88" /></svg>
+        <section>
+          <h2>Pro: know what is safe to merge</h2>
+          <p>
+            Pick two branches on the branch board. Git Loom tries the merge without touching your files, shows every conflict, and lets you solve them before you
+            merge. One press checks the other branches, too.
+          </p>
+          <figure>
+            <img src="img/board.webp" width="1500" height="920" loading="lazy" alt="The branch board, listing branches that are ready, in conflict or already merged" />
+          </figure>
+          <figure>
+            <img src="img/merge.webp" width="1500" height="557" loading="lazy" alt="A card on a merge commit, warning that changes to one file were left out" />
+            <figcaption>Merge check finds changes that a merge lost.</figcaption>
+          </figure>
+        </section>
+        <section>
+          <h2>Pro: follow one line through time</h2>
+          <p>Who wrote it, who reviewed it, which merge brought it in, and which release has it. The panel follows your cursor.</p>
+          <figure class="narrow">
+            <img src="img/line.webp" width="1100" height="956" loading="lazy" alt="The line story panel with author, reviewer, merge and release of one line" />
+          </figure>
+        </section>
+        <section>
+          <h2>Pro: compare whole folders, Excel files and firmware</h2>
+          <p>Folders and ZIP files with copying in both directions, workbooks cell by cell, and firmware by section and symbol.</p>
+          <figure>
+            <img src="img/compare-excel.webp" width="1500" height="630" loading="lazy" alt="Two Excel files compared cell by cell, with changed cells and an added column" />
+          </figure>
+        </section>
+        <section id="prices">
+          <h2>Everything in Pro, at one low price</h2>
+          <p>Try all of it free for 7 days first. You need no card and no account.</p>
+          <div class="plans">
+            <div class="plan best">
+              <h3>Yearly</h3>
+              <p class="price"><b>$2</b> per month</p>
+              <p class="dim">$24, paid once a year</p>
+              <div class="go"><a class="button" href="https://buy.polar.sh/polar_cl_VgjsitR1ASJbZfCxxrOQK9a19rHIgmFEvankL3c6Yeh">Subscribe yearly</a></div>
+            </div>
+            <div class="plan">
+              <h3>Monthly</h3>
+              <p class="price"><b>$2.99</b> per month</p>
+              <p class="dim">Cancel any time</p>
+              <div class="go"><a href="https://buy.polar.sh/polar_cl_LHtZeIdaDTD9UCl4B3Ac38QaHHXAl6BTvndR71b6CGo">Subscribe monthly</a></div>
+            </div>
+          </div>
+          <p class="dim">
+            In the US, Canada and India, sales tax is added at checkout. Elsewhere the price includes it. You get a license key right after paying, for up to 3 of your
+            computers.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Pro adds</th>
+                  <th scope="col">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Line story</th><td>Who wrote a line, who reviewed it, what merged it and which release has it</td></tr>
+                <tr><th scope="row">Line and selection history</th><td>Every commit that touched the lines you selected</td></tr>
+                <tr><th scope="row">Heatmap and recent changes</th><td>Colours a file by the age of each line</td></tr>
+                <tr><th scope="row">Authors above functions</th><td>The last change and the number of authors, above each function</td></tr>
+                <tr><th scope="row">Merge check</th><td>Finds changes that a merge lost, overwrote or slipped in</td></tr>
+                <tr><th scope="row">Branch board</th><td>Try a merge first, see its conflicts, and solve them before it runs</td></tr>
+                <tr><th scope="row">Interactive rebase</th><td>Reorder, squash, reword and drop commits by hand</td></tr>
+                <tr><th scope="row">Release notes</th><td>Written from the commits between two versions</td></tr>
+                <tr><th scope="row">Activity, hotspots and people</th><td>Where the work happens and who knows which part</td></tr>
+                <tr><th scope="row">File timeline</th><td>Every change to one file, by person and size</td></tr>
+                <tr><th scope="row">Worktree overview</th><td>All checkouts with their uncommitted work</td></tr>
+                <tr><th scope="row">Folders and archives</th><td>Compare and sync folders, ZIP, JAR and TAR</td></tr>
+                <tr><th scope="row">Excel workbooks</th><td>Cell by cell, with rows matched by key</td></tr>
+                <tr><th scope="row">Firmware and executables</th><td>Differences by section, symbol and address</td></tr>
+                <tr><th scope="row">Reports</th><td>Save a comparison as HTML or CSV</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <svg class="curve in" viewBox="0 0 28 88" preserveAspectRatio="none" aria-hidden="true"><path d="M28 0C28 48 0 40 0 88" /></svg>
+      </div>
+
+      <section id="install">
+        <h2>Install it in a minute</h2>
+        <p>Install the latest release directly from the Visual Studio Marketplace and receive updates through VS Code.</p>
+        <ol class="steps">
+          <li><a href="https://marketplace.visualstudio.com/items?itemName=sherif-beshr.git-loom">Open Git Loom in the Marketplace</a> and choose <b>Install</b>.</li>
+          <li>Or open Quick Open in VS Code (<kbd>Ctrl+P</kbd> on Windows/Linux or <kbd>⌘P</kbd> on Mac), paste <code>ext install sherif-beshr.git-loom</code> and press Enter.</li>
+          <li>Open a folder that uses Git and run <b>Git Loom: Open Graph</b> from the Command Palette.</li>
+          <li>To try Pro or enter a license key, run <b>Git Loom: Pro</b>.</li>
+        </ol>
+        <p class="dim">You need VS Code 1.95 or later and Git 2.31 or later.</p>
+      </section>
+
+      <section>
+        <h2>Questions</h2>
+        <details>
+          <summary>Does my code leave my computer?</summary>
+          <p>
+            No. Git Loom has no servers and no telemetry. It goes online for your own Git remotes, for GitHub when you ask who reviewed a commit, and to check a Pro
+            license key. <a href="legal.html#privacy">Read the details</a>.
+          </p>
+        </details>
+        <details>
+          <summary>How do I cancel?</summary>
+          <p>
+            Open the <a href="https://polar.sh/orvo-studio/portal">customer portal</a>, or press <b>Manage subscription</b> in Git Loom. Pro stays open until the end of the time you paid for.
+          </p>
+        </details>
+        <details>
+          <summary>Can I get my money back?</summary>
+          <p>Yes, within 14 days of a payment. <a href="legal.html#refunds">Write to us</a> and you get all of it back.</p>
+        </details>
+        <details>
+          <summary>What happens when Pro ends?</summary>
+          <p>The free features keep working, and nothing in your repositories changes.</p>
+        </details>
+        <details>
+          <summary>Does Pro work offline?</summary>
+          <p>Yes, for up to three weeks at a time. After that it needs to check your key once.</p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <p>Made by Sherif Beshr. Questions and support: <a href="mailto:sherifbeshr97@gmail.com">sherifbeshr97@gmail.com</a></p>
+      <p>Payments are handled by Polar, the reseller. The checkout shows the seller name Orvo-Studio.</p>
+      <p><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#refunds">Refunds</a></p>
+      <p>Git Loom is not affiliated with Git, GitHub or Microsoft.</p>
+    </footer>
+  </body>
+</html>

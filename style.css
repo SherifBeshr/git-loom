@@ -1,0 +1,498 @@
+/* The page is drawn as a commit graph: one green line, and Pro as a branch. */
+:root {
+  color-scheme: light dark;
+  --bg: #f6faf8;
+  --card: #ffffff;
+  --text: #14231e;
+  --dim: #50635b;
+  --line: #d3e0da;
+  --main: #00a383;
+  --pro: #e4602a;
+  --link: #00705a;
+  --button: #00c9a0;
+  --button-text: #04211a;
+  --a: 26px;
+  --b: 54px;
+  --rail: 92px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1614;
+    --card: #14201d;
+    --text: #e6efeb;
+    --dim: #9db1a9;
+    --line: #26362f;
+    --main: #00c9a0;
+    --pro: #f4702e;
+    --link: #45dcbb;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    17px/1.6 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--main);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+h1,
+h2 {
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2.3rem, 6.2vw, 4.3rem);
+  font-weight: 700;
+  max-width: 15ch;
+}
+h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-weight: 680;
+  max-width: 24ch;
+}
+h3 {
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+}
+p {
+  margin: 14px 0 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.lead {
+  font-size: 1.2rem;
+  color: var(--dim);
+  margin-top: 20px;
+}
+.dim {
+  color: var(--dim);
+}
+code,
+kbd {
+  font:
+    0.88em ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+header,
+main,
+footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px 0 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px 26px;
+  padding: 18px 28px 18px 8px;
+}
+header .name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font-weight: 680;
+  color: inherit;
+  text-decoration: none;
+}
+header img {
+  display: block;
+  border-radius: 9px;
+}
+header nav {
+  display: flex;
+  gap: 4px 22px;
+}
+header nav a {
+  color: var(--dim);
+  text-decoration: none;
+  padding: 10px 0;
+}
+header nav a:hover {
+  color: var(--text);
+}
+
+/* The graph */
+main {
+  position: relative;
+}
+main::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--a) - 1.5px);
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--main);
+}
+section {
+  position: relative;
+  padding: 0 0 108px var(--rail);
+}
+section::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--dot, var(--a)) - 8px);
+  top: calc(var(--at, 0.62em) + 2px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--tone, var(--main));
+  box-shadow: 0 0 0 5px var(--bg);
+}
+.hero {
+  padding-top: 56px;
+}
+.hero::before {
+  top: 82px;
+  background: var(--bg);
+  border: 4px solid var(--main);
+}
+.branch {
+  position: relative;
+  --tone: var(--pro);
+  --dot: var(--b);
+}
+.branch::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--b) - 1.5px);
+  top: 0;
+  bottom: 88px;
+  width: 3px;
+  background: var(--pro);
+}
+.curve {
+  position: absolute;
+  left: var(--a);
+  width: calc(var(--b) - var(--a));
+  height: 88px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--pro);
+}
+.curve path {
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+}
+.curve.out {
+  top: -88px;
+}
+.curve.in {
+  bottom: 0;
+}
+main > section:last-child {
+  padding-bottom: 72px;
+}
+
+figure {
+  margin: 30px 0 0;
+}
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #1f1f1f;
+}
+figcaption {
+  margin-top: 10px;
+  color: var(--dim);
+  font-size: 0.93rem;
+}
+.watch {
+  scroll-margin-top: 20px;
+}
+.watch video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  background: #0d1614;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 60px -24px #04211a66;
+}
+.clips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.clips a {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.35;
+  transition: border-color 0.15s ease-out;
+}
+.clips a:hover,
+.clips a[aria-current] {
+  border-color: var(--main);
+}
+.clips a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--main);
+  transform: scaleX(var(--done, 0));
+  transform-origin: left;
+}
+.clips b {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 640;
+}
+.clips span {
+  color: var(--dim);
+  font-size: 0.87rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 30px;
+}
+.button {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 650;
+  text-decoration: none;
+  transition: filter 0.15s ease-out;
+}
+.button:hover {
+  filter: brightness(1.08);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 24px 36px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.facts p {
+  margin: 0;
+  color: var(--dim);
+}
+.scroll {
+  overflow-x: auto;
+  margin-top: 28px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 460px;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 24px 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+td {
+  color: var(--dim);
+}
+tbody th {
+  font-weight: 620;
+  width: 34%;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 18px;
+  margin-top: 32px;
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.plan.best {
+  border: 2px solid var(--pro);
+  padding: 25px;
+}
+.plan .price {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  color: var(--dim);
+}
+.plan .price b {
+  font-size: 2.7rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.plan p {
+  margin-top: 6px;
+}
+.plan .go {
+  margin-top: auto;
+  padding-top: 20px;
+}
+ol.steps {
+  margin: 26px 0 0;
+  padding-left: 1.3em;
+  max-width: 62ch;
+}
+ol.steps li {
+  padding: 4px 0 4px 6px;
+}
+details {
+  border-bottom: 1px solid var(--line);
+  max-width: 760px;
+}
+details:first-of-type {
+  margin-top: 22px;
+}
+summary {
+  cursor: pointer;
+  padding: 15px 0;
+  font-weight: 620;
+}
+details p {
+  margin: 0 0 18px;
+  color: var(--dim);
+}
+footer {
+  padding: 26px 28px 48px var(--rail);
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+footer p {
+  margin: 0 0 6px;
+}
+.todo {
+  background: #ffd54a;
+  color: #221a00;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* Privacy, terms and refunds */
+.legal section {
+  padding-bottom: 60px;
+}
+.legal ul {
+  max-width: 62ch;
+  padding-left: 1.2em;
+}
+.legal li {
+  margin-top: 8px;
+}
+
+@media (max-width: 720px) {
+  .clips {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scroll {
+    overflow: visible;
+  }
+  table {
+    min-width: 0;
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  tr {
+    display: grid;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+  :root {
+    --a: 14px;
+    --b: 30px;
+    --rail: 50px;
+  }
+  body {
+    font-size: 16px;
+  }
+  header,
+  main {
+    padding-right: 18px;
+  }
+  header {
+    flex-wrap: wrap;
+    padding-left: 10px;
+  }
+  header nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  section {
+    padding-bottom: 76px;
+  }
+  .hero {
+    padding-top: 30px;
+  }
+  .hero::before {
+    top: 44px;
+  }
+  .branch::before {
+    bottom: 60px;
+  }
+  .curve {
+    height: 60px;
+  }
+  .curve.out {
+    top: -60px;
+  }
+  footer {
+    padding-right: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
